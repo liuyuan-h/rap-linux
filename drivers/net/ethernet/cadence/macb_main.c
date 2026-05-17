@@ -2094,9 +2094,8 @@ static void macb_tx_stall_watchdog(struct work_struct *work)
 	spin_unlock_irqrestore(&queue->tx_ptr_lock, flags);
 
 	if (stalled) {
-		if (printk_ratelimit())
-			netdev_warn(bp->dev,
-				    "TX stall detected on queue %u (tail=%u head=%u); re-kicking TSTART\n",
+		pr_warn_ratelimited("%s: TX stall detected on queue %u (tail=%u head=%u); re-kicking TSTART\n",
+				    netdev_name(bp->dev),
 				    (unsigned int)(queue - bp->queues),
 				    cur_tail, cur_head);
 		macb_tx_restart(queue);
